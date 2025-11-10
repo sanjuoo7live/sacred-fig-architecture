@@ -1,0 +1,18 @@
+{
+  "name": "minimal-fig-tree",
+  "version": "1.0.0",
+  "description": "Minimal implementation of Sacred Fig Architecture",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "demo": "tsc && node dist/index.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": ["sacred-fig", "architecture", "hexagonal", "clean-architecture"],
+  "author": "Sanju Dudeja",
+  "license": "CC-BY-4.0",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
