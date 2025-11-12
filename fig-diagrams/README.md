@@ -6,11 +6,58 @@ This directory contains the core architectural diagrams that visualize the Sacre
 
 ## Diagram Overview
 
-### 1. Sacred Fig Overview (`sacred-fig-overview.png`)
-
-![Sacred Fig Overview](./sacred-fig-overview.png)
+### 1. Sacred Fig Overview
 
 **Purpose:** Shows the complete layered anatomy of a FIG system.
+
+```mermaid
+graph TD
+
+    subgraph BRANCHES["🌿 Branches — UI/API Interfaces"]
+        B1["UI Components (React, CLI, HTTP)"]
+        B2["State Bindings / Commands"]
+    end
+
+    subgraph CANOPY["🍃 Canopy — Composition & Configuration"]
+        C1["Service Composition (compose.ts)"]
+        C2["Adaptive Policy & Config Guards"]
+    end
+
+    subgraph TRUNK["🌳 Trunk — Domain Core"]
+        T1["Entities / Value Objects"]
+        T2["Domain Services (Use Cases)"]
+        T3["Channels (Inbound / Outbound)"]
+    end
+
+    subgraph ROOTS["🪴 Roots — Infrastructure Adapters"]
+        R1["Storage Node"]
+        R2["Worker Node"]
+        R3["Telemetry Node"]
+        R4["Canvas / Cache Nodes"]
+    end
+
+    subgraph AERIAL["🌱 Aerial Roots — Feedback & Telemetry"]
+        A1["Telemetry Collection"]
+        A2["Feedback Processing"]
+        A3["Adaptive State (self-tuning)"]
+    end
+
+    %% Flow Connections
+    B1 --> C1
+    B2 --> T3
+    C1 --> T2
+    T2 --> R1
+    T2 --> R2
+    R3 --> A1
+    A2 --> C2
+    C2 --> C1
+
+    style BRANCHES fill:#156982ff,stroke:#6bb3b3,stroke-width:1px
+    style CANOPY fill:#822c46ff,stroke:#96bb66,stroke-width:1px
+    style TRUNK fill:#9e993aff,stroke:#bba255,stroke-width:1px
+    style ROOTS fill:#982929ff,stroke:#8a674b,stroke-width:1px
+    style AERIAL fill:#1d3c36ff,stroke:#4b8a6d,stroke-width:1px
+```
 
 **Key Elements:**
 - **🌳 Trunk** (yellow/gold) — Domain Core at the center
@@ -24,6 +71,7 @@ This directory contains the core architectural diagrams that visualize the Sacre
 - How information flows upward through channels
 - How feedback circulates through the aerial roots
 - The self-regulating nature of the architecture
+- The living hierarchy of FIG where information moves upward through channels and returns as adaptation
 
 **Best used for:**
 - Explaining FIG to new team members
@@ -33,11 +81,36 @@ This directory contains the core architectural diagrams that visualize the Sacre
 
 ---
 
-### 2. Dependency Inversion Flow (`dependency-inversion-flow.png`)
-
-![Dependency Inversion Flow](./dependency-inversion-flow.png)
+### 2. Dependency Inversion Flow
 
 **Purpose:** Illustrates the principle of dependency inversion and the closed feedback loop.
+
+```mermaid
+flowchart LR
+    BR[Branches] -->|Inbound Channel| TR[Trunk]
+    TR -->|Outbound Channel| RO[Roots]
+    RO -->|Telemetry & Data| TR
+    TR -->|Read Models| BR
+
+    subgraph Policy[🍃 Canopy]
+        CP1[Dependency Injection]
+        CP2[Adaptive Config]
+    end
+
+    subgraph Feedback[🌱 Aerial Roots]
+        FD1[Telemetry Capture]
+        FD2[Runtime Adaptation]
+    end
+
+    FD1 --> FD2 --> CP2
+    CP1 --> TR
+
+    style BR fill:#156982ff,stroke:#4477aa
+    style TR fill:#9e993aff,stroke:#c28f00
+    style RO fill:#982929ff,stroke:#a66a4b
+    style Policy fill:#822c46ff,stroke:#6ab04c
+    style Feedback fill:#1d3c36ff,stroke:#27ae60
+```
 
 **Key Elements:**
 - **Inbound Channels** — How Branches communicate with the Trunk
@@ -51,6 +124,7 @@ This directory contains the core architectural diagrams that visualize the Sacre
 - How channels enable loose coupling
 - The complete request-response-feedback cycle
 - Runtime adaptation without breaking domain purity
+- The *dependency inversion* principle visualized as a closed loop where the domain depends on contracts, not implementations — yet still adapts dynamically via *Aerial feedback*
 
 **Best used for:**
 - Deep-dive technical discussions
@@ -63,6 +137,25 @@ This directory contains the core architectural diagrams that visualize the Sacre
 ### 3. Aerial Feedback Loop *(Sequence Diagram)*
 
 **Purpose:** A temporal view of how telemetry and adaptation work in real-time.
+
+```mermaid
+sequenceDiagram
+    participant Domain as 🌳 Trunk (Domain Core)
+    participant Telemetry as 🪴 Root: Telemetry Node
+    participant Aerial as 🌱 Aerial Roots
+    participant Canopy as 🍃 Canopy (Adaptive Policy)
+    participant UI as 🌿 Branch (User Interface)
+
+    Domain->>Telemetry: Emit performance / error metrics
+    Telemetry-->>Aerial: Forward raw signals
+    Aerial->>Aerial: Aggregate & analyze telemetry
+    Aerial-->>Canopy: Suggest adaptive config
+    Canopy->>Domain: Update thresholds / toggles
+    Domain-->>UI: Improved responsiveness / stability
+    UI->>Telemetry: New user signals (feedback)
+
+    Note over Aerial,Canopy: Closed feedback loop ensures self-regulation
+```
 
 **Sequence Flow:**
 1. **Domain** emits performance/error metrics during execution
@@ -78,14 +171,13 @@ This directory contains the core architectural diagrams that visualize the Sacre
 - How the system "learns" from its own behavior
 - The self-tuning mechanism in action
 - Why FIG systems are called "self-aware"
+- The closed feedback loop that ensures self-regulation
 
 **Best used for:**
 - Understanding runtime behavior
 - Explaining adaptive policies
 - Troubleshooting performance issues
 - Demonstrating observability benefits
-
-**Note:** This diagram is best rendered as a Mermaid sequence diagram. See the implementation in `examples/` for an interactive version.
 
 ---
 
@@ -193,7 +285,7 @@ You are free to:
 - Include them in documentation
 - Modify them for your own FIG implementations
 
-**Attribution:** Please credit "Sanju Dudeja — Sacred Fig Architecture" when sharing.
+**Attribution:** Please credit "Sudhir Dudeja — Sacred Fig Architecture" when sharing.
 
 ---
 

@@ -4,7 +4,7 @@
 
 ---
 
-**Author:** Sanju Dudeja — Independent Researcher, OHOtech Labs  
+**Author:** Sudhir Dudeja — Independent Researcher, OHOtech Labs  
 **Version:** 1.0 (2025)  
 **License:** Creative Commons BY 4.0  
 **DOI:** Pending via Zenodo
@@ -502,5 +502,5 @@ See `examples/minimal-fig-tree/` for a complete working implementation.
 
 ---
 
-**© 2025 Sanju Dudeja**  
+**© 2025 Sudhir Dudeja**  
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)

@@ -9,7 +9,7 @@
     "clean": "rm -rf dist"
   },
   "keywords": ["sacred-fig", "architecture", "hexagonal", "clean-architecture"],
-  "author": "Sanju Dudeja",
+  "author": "Sudhir Dudeja",
   "license": "CC-BY-4.0",
   "devDependencies": {
     "@types/node": "^20.0.0",

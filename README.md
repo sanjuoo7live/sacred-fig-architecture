@@ -150,7 +150,7 @@ If you reference the Sacred Fig Architecture in research or publications:
 
 ```bibtex
 @misc{dudeja2025sacredfig,
-  author = {Dudeja, Sanju},
+  author = {Dudeja, Sudhir},
   title = {The Sacred Fig Architecture: A Living Model for Adaptive Software Systems},
   year = {2025},
   publisher = {GitHub},
@@ -171,15 +171,16 @@ You are free to:
 - **Adapt** — remix, transform, and build upon the material
 
 Under the following terms:
-- **Attribution** — You must give appropriate credit to Sanju Dudeja
+- **Attribution** — You must give appropriate credit to Sudhir Dudeja
 
 ---
 
 ## Author
 
-**Sanju Dudeja**  
+**Sudhir Dudeja**  
 Independent Researcher, OHOtech Labs  
 📧 sanjuoo7live@gmail.com  
+📧 prdudejae@gmail.com  
 🔗 [GitHub](https://github.com/sanjuoo7live)
 
 ---
